@@ -25,8 +25,9 @@ LINE = (
 
 
 def main():
-    # Gate self-check before writing: one line, 1 to 200 characters.
-    if not 1 <= len(LINE) <= 200 or "\n" in LINE:
+    # Gate self-check before writing: one line, 1 to 200 characters,
+    # no stray surrounding whitespace for the judge to trip over.
+    if not 1 <= len(LINE) <= 200 or "\n" in LINE or LINE != LINE.strip():
         raise SystemExit("entry line breaks the one-line 200 gate")
     out_dir = "/output" if os.path.isdir("/output") else "output"
     os.makedirs(out_dir, exist_ok=True)
